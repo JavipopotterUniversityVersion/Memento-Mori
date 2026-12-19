@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_e"]
+[ext_resource type="Theme" path="res://ui/menu_theme.tres" id="2_e"]
+[ext_resource type="Material" path="res://materials/canvas_fog.tres" id="3_e"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_e")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_e")
+
+[node name="Panel" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+material = ExtResource("3_e")
+color = Color(0.101887, 0.101887, 0.101887, 1)
+
+[node name="Title" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -540
+offset_right = 960
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+text = "PAUSA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760
+offset_top = -116.59995
+offset_right = 760
+offset_bottom = 146.78955
+grow_horizontal = 2
+grow_vertical = 2
+text = "REANUDAR"
+
+[node name="MainMenu" type="Button" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760
+offset_top = 179.89105
+offset_right = 760
+offset_bottom = 449.09405
+grow_horizontal = 2
+grow_vertical = 2
+text = "MENÚ PRINCIPAL"
+

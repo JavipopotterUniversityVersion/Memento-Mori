@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<setMatColor:pixel/_Filter/white>---<event:bye_mori><channel:1>---
+<w:2>---
+<charTime:0,1><setBool:Completed/true>---
+MEMENTO MORI<w:5><load:MainMenu>---"

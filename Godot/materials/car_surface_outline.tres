@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/outline_hull.gdshader" id="1"]
+[ext_resource type="Material" path="res://materials/fog_overlay.tres" id="2"]
+
+[resource]
+next_pass = ExtResource("2")
+shader = ExtResource("1")
+shader_parameter/_OutlineColor = Color(0, 0, 0, 1)
+shader_parameter/_Thickness = 0.0002

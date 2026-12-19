@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_interpreter.gd" id="1_e"]
+[ext_resource type="Script" path="res://scripts/dialogue/text_position_fixer.gd" id="2_e"]
+[ext_resource type="Script" path="res://scripts/dialogue/line_guide.gd" id="3_e"]
+[ext_resource type="FontFile" path="res://assets/fonts/LiberationSans.ttf" id="4_e"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Circle.png" id="5_e"]
+
+[sub_resource type="FontVariation" id="FontVariation_6"]
+base_font = ExtResource("4_e")
+variation_embolden = 0.6
+
+[node name="Dialogue" type="Node" node_paths=PackedStringArray("channels", "line_guide")]
+script = ExtResource("1_e")
+channels = [NodePath("Canvas/ch0"), NodePath("Canvas/ch1")]
+time_between_chars = 0.035
+time_between_lines = 1.0
+line_guide = NodePath("LineGuide")
+
+[node name="TextPositionFixer" type="Node" parent="." node_paths=PackedStringArray("text")]
+script = ExtResource("2_e")
+text = NodePath("../Canvas/ch0")
+margin = Vector2(0.45, 0.3)
+pivot = Vector2(1, 0)
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="ch0" type="Label" parent="Canvas"]
+offset_left = 1428.0
+offset_top = 80.0
+offset_right = 1804.0
+offset_bottom = 428.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.616209, 1, 0.383019, 1)
+theme_override_fonts/font = SubResource("FontVariation_6")
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="ch1" type="Label" parent="Canvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_e")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Crosshair" type="TextureRect" parent="Canvas"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -7.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LineGuide" type="MeshInstance3D" parent="." node_paths=PackedStringArray("end_control")]
+script = ExtResource("3_e")
+end_control = NodePath("../Canvas/ch0")
+

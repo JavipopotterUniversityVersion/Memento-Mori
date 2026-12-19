@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/level.gd" id="1_e"]
+[ext_resource type="Environment" path="res://environments/world.tres" id="2_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/player.tscn" id="3_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/mori.tscn" id="4_e"]
+[ext_resource type="PackedScene" path="res://scenes/systems/dialogue.tscn" id="5_e"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_e"]
+
+[node name="Void" type="Node3D" node_paths=PackedStringArray("dialogue", "mori", "text_origin")]
+script = ExtResource("1_e")
+dialogue = NodePath("Dialogue")
+mori = NodePath("Mori")
+text_origin = NodePath("Mori")
+unfade_on_enter = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_e")
+
+[node name="Player" parent="." instance=ExtResource("3_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150.7211, 392.59924, 1391.9384)
+y_rotation_limit = 5.0
+x_rotation_limit = 5.0
+
+[node name="Mori" parent="." instance=ExtResource("4_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150.855, 392.062, 1391.465)
+
+[node name="Dialogue" parent="." instance=ExtResource("5_e")]
+start_container = "Void"
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_e")]
+
+[node name="ch0" parent="Dialogue/Canvas"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_font_sizes/font_size = 144
+horizontal_alignment = 1
+vertical_alignment = 1
+

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<c:1> <event:silence>¿Te culpas a ti mismo por cosas fuera de tu control?---
+...---
+Oye, no me estabas escuchando <event:unSilence>---
+¿Estás bien?---
+¿Seguro que no quieres parar? <opt:Estábamos fuera/follow>---
+¿Qué? No hemos parado en ningún momento---
+<c:3> Estás perdiendo la cabeza igual que yo jejejsj---
+<opt:¿Igual que tú?/follow>---
+<c:3>Es broma idiota---
+<c:0> <w:3>---
+<c:2> Entonces...<w:2>---
+¿Te culpas a ti mismo por cosas fuera de tu control?<opt:¿A qué te refieres?/follow>---
+Es que el otro día vi como atropellaban a una liebre---
+Fue muy rápido pero no pude evitar sentir que pude hacer algo---
+¿Y si hubiese llegado antes para apartarla de la carretera?---
+En realidad sé que no es mi culpa---
+Pero no puedo evitar sentirme mal---
+Por eso te preguntaba---
+¿Es normal sentirse así? <opt:Yo también me siento así a veces/follow, No le suelo dar vueltas/follow>---
+Ya veo...---
+Creo que suelo asumir la culpa de todo lo malo que me rodea---
+...---
+<w:3>---
+<c:0>Estoy algo cansada---
+¿Podríamos parar por aquí?---
+Necesito tomar un poco el aire---
+<opt:¿Tengo opción?/follow>---
+Ehm... Claro, no hace falta que paremos<iload:Void><event:silence> si no quieres---"

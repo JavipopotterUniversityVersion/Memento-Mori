@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://shaders/pixel_post_material.tres" id="1"]
+
+[node name="PostFX" type="CanvasLayer"]
+layer = -1
+
+[node name="Pixel" type="ColorRect" parent="."]
+material = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

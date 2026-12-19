@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<channel:1><play:noise>---
+<c:insane>NO...<w:5>---
+<set:Parade=Bargaining><iload:CarStop>---"

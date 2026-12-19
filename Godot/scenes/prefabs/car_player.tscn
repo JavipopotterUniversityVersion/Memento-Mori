@@ -1,0 +1,102 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/FREE_CAR_01.fbx" id="1_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/player.tscn" id="2_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/mori.tscn" id="3_e"]
+[ext_resource type="Material" path="res://materials/car_surface.tres" id="4_e"]
+[ext_resource type="Material" path="res://materials/car_glass.tres" id="5_e"]
+
+[sub_resource type="Animation" id="Animation_6"]
+resource_name = "Car-Idle"
+length = 0.166667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333, 0.166667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.05, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7"]
+_data = {
+&"Car-Idle": SubResource("Animation_6")
+}
+
+[node name="CarPlayer" type="Node3D"]
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="FREE_CAR_01" parent="Rig" instance=ExtResource("1_e")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.06, 0)
+
+[node name="car body" parent="Rig/FREE_CAR_01"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="wheel fr" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="wheel fl" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="wheel br" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="wheel bl" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="number" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="interior" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="door r" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="door l" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("4_e")
+
+[node name="windows" parent="Rig/FREE_CAR_01/car body"]
+surface_material_override/0 = ExtResource("5_e")
+
+[node name="win door r_001" parent="Rig/FREE_CAR_01/car body/door r"]
+surface_material_override/0 = ExtResource("5_e")
+
+[node name="win door l_001" parent="Rig/FREE_CAR_01/car body/door l"]
+surface_material_override/0 = ExtResource("5_e")
+
+[node name="HeadlightL" type="SpotLight3D" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.628, 0.39, -1.735)
+light_color = Color(1, 0.989882, 0.760377, 1)
+light_energy = 5.0
+spot_range = 12.65
+spot_angle = 57.79
+shadow_enabled = true
+
+[node name="HeadlightR" type="SpotLight3D" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.39, -1.735)
+light_color = Color(1, 0.989882, 0.760377, 1)
+light_energy = 5.0
+spot_range = 12.65
+spot_angle = 57.79
+shadow_enabled = true
+
+[node name="Player" parent="Rig" instance=ExtResource("2_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.29, 0.294)
+
+[node name="Mori" parent="Rig" instance=ExtResource("3_e")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.418, 0.757, 0.116)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7")
+}
+autoplay = "Car-Idle"
+speed_scale = 0.35
+

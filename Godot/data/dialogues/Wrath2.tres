@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<c:3>Hace una noche preciosa---
+Hay tantas estrellas---
+<opt:No hay ninguna estrella/follow>---
+<c:0>Sí las hay pero no las vemos---
+<c:1>En realidad no, no las hay pero sí las vemos---
+Muchas de las estrellas que ves murieron hace millones de años---
+Pero estaban tan lejos que su luz aún nos llega---
+<c:2>Es como una imagen del pasado---
+Un recuerdo vívido de tiempos anteriores---
+<opt:¿No estabamos en el coche?/follow>---
+<c:side_eye>¿Eh? Claro, pero acordamos que pararíamos aquí---<c:1>
+En realidad tengo algo que decirte...<set:Drive=Wrath3> <iload:CarDrive>
+"

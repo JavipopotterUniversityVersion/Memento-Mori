@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/first_person_camera.gd" id="1_e"]
+
+[node name="Player" type="Node3D" groups=["player"]]
+script = ExtResource("1_e")
+sensitivity = 3.0
+y_rotation_limit = 45.6
+x_rotation_limit = 88.0
+
+[node name="MainCamera" type="Camera3D" parent="."]
+current = true
+fov = 40.0
+near = 0.1
+far = 5000.0
+cull_mask = 63
+
+[node name="AudioListener3D" type="AudioListener3D" parent="MainCamera"]
+current = true
+

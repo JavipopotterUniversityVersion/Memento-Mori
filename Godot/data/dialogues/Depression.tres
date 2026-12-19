@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<c:depressed><setMatColor:pixel/_Filter/blue>---
+...<w:4>---
+<opt:¿Estás bien?/follow>---
+...<w:4>---
+<opt:¿Hola?/follow>---
+<w:2>---
+<charTime:0,1>Todo siempre se derrumba...---
+<w:2>---
+No existe futuro para mí...---
+<opt:No es verdad/follow><charTime:0,035>---
+<c:side_eye>No sabes nada sobre mí.---
+No tienes ni idea.---
+<c:2><w:4>---
+Lo siento, no mereces cargar con esto.---
+Mereces ser libre.---
+<c:side_eye>Gracias por recordarme.---
+Adiós<set:Drive=Acceptance>---
+<opt:Espera/follow><iload:CarDrive>---"

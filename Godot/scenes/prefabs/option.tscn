@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/option_object.gd" id="1_e"]
+[ext_resource type="Material" path="res://materials/option.tres" id="2_e"]
+[ext_resource type="FontFile" path="res://assets/fonts/LiberationSans.ttf" id="3_e"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_e")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+
+[node name="Option" type="Node3D" node_paths=PackedStringArray("label", "mesh")]
+transform = Transform3D(0.305048, 0, 0, 0, 0.305048, 0, 0, 0, 0.305048, 0, 1.27, 0)
+layers = 64
+script = ExtResource("1_e")
+label = NodePath("text")
+mesh = NodePath("mesh")
+hover_color = Color(1, 1, 1, 1)
+normal_color = Color(0.403774, 0.403774, 0.403774, 0.431373)
+
+[node name="mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1346, 0, 0, 0, 0.2325, 0, 0, 0, 0.204482, 0, 0, 0)
+layers = 64
+cast_shadow = 0
+mesh = SubResource("BoxMesh_4")
+
+[node name="Body" type="StaticBody3D" parent="mesh"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mesh/Body"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="text" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.172)
+layers = 64
+pixel_size = 0.0025
+render_priority = 11
+outline_render_priority = 10
+modulate = Color(0, 0, 0, 1)
+outline_size = 0
+no_depth_test = true
+text = "Me voy a matar"
+font = ExtResource("3_e")
+font_size = 48
+autowrap_mode = 3
+width = 450.0
+double_sided = true
+

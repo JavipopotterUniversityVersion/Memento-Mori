@@ -1,0 +1,28 @@
+[gd_resource type="Theme" load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/LiberationSans.ttf" id="1_f"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.96, 0.96, 0.96, 1)
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.78, 0.78, 0.78, 1)
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[resource]
+default_font = ExtResource("1_f")
+Button/colors/font_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+Button/colors/font_hover_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+Button/colors/font_pressed_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+Button/colors/font_focus_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+Button/font_sizes/font_size = 55
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/focus = SubResource("focus")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 164

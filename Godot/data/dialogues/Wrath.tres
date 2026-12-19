@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<setMatColor:pixel/_Filter/red>¿Hola?---
+¿Estás bien?---
+¿Estabas disociando? jejeje---
+¿En qué pensabas?---
+<opt:Nada en especial/follow>---
+¿No?---
+Bueno...---
+<w:3>---
+Oye, aún no te he dado las gracias por acercarme a casa.---
+No entiendo por qué eres tan amable conmigo.---
+Te lo intentaré compensar.---
+Lo siento por ser una molestia.---
+...---
+<w:4>---
+Aún nos queda un buen rato de viaje---
+¿Te parece bien hacemos una parada para tomar el aire?---
+<opt:No/follow>---
+¿Seguro?<pitch:-1>---
+Bueno, lo que tú digas<c:insane><pitch:-1.5> <w:0,5> <setMat:pixel/_PixelCount/128>---
+Bueno, lo que tú digas<pitch:-2> <w:0,25> <w:0,5> <setMat:pixel/_PixelCount/64>---
+Bueno, lo que tú digas<pitch:-3> <w:0,125> <w:0,5> <setMat:pixel/_PixelCount/32>---
+Bueno, lo que tú digas<set:Parade=Wrath2> <pitch:1> <setMat:pixel/_PixelCount/256> <iload:CarStop>---"

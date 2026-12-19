@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<setMatColor:pixel/_Filter/yellow> <channel:1>---
+Hace frío, sientes la suave brisa del viento---
+<channel:0>---
+<c:2>Hace frío---
+<c:side_eye>Supongo que es lo normal en Noviembre---
+<c:0>Me siento mucho mejor ahora---
+Gracias por parar, realmente lo necesitaba---
+<c:1>¿Uh? ¿Estás bien?---
+Parece que has visto un fantasma---
+<opt:No entiendo nada/follow>---
+Llevas comportándote de forma rara un buen rato---
+En fin---
+...---
+<w:3>---
+<c:0>En realidad, quería parar aquí por otro motivo...---
+No es que quisiese mentirte, de verdad---
+<c:1>Simplemente me daba vergüenza---
+Hay algo que tengo que decirte...---
+<opt:Basta/follow>---
+¿Eh?---
+¿Perdón he dicho algo raro?---
+<opt:No lo hagas/follow>---
+¿A qué te refieres?---
+Bueno, cierra los ojos---
+<opt:No/follow><event:close_eyes><channel:1>---
+No puedes evitar cerrar los ojos...---
+Sientes como te entrega una carta en la mano<c:stand><event:takePosition>---
+<channel:0>---
+Lo siento...<event:open_eyes> <pitch:-1>---
+Te mentí...<w:2>---
+<opt:No te vayas/follow>---
+Ya es muy tarde---
+No es algo que puedas negociar---
+Gracias por todo...<event:mori><set:Drive=Depression>---
+<iload:CarDrive>---"

@@ -1,0 +1,206 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_e"]
+[ext_resource type="Theme" path="res://ui/menu_theme.tres" id="2_e"]
+[ext_resource type="Material" path="res://materials/canvas_fog.tres" id="3_e"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Mori_Def.png" id="4_e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
+atlas = ExtResource("4_e")
+region = Rect2(126, 157, 962, 1678)
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_e")
+script = ExtResource("1_e")
+
+[node name="Panel" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+material = ExtResource("3_e")
+color = Color(0.101887, 0.101887, 0.101887, 1)
+
+[node name="Main" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Main"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -540
+offset_right = 960
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+text = "MEMENTO MORI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="Main"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -116.5999
+offset_right = 960
+offset_bottom = 95.2613
+grow_horizontal = 2
+grow_vertical = 2
+text = "EMPEZAR"
+
+[node name="Chapters" type="Button" parent="Main"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = 148.0694
+offset_right = 960
+offset_bottom = 359.9306
+grow_horizontal = 2
+grow_vertical = 2
+text = "CAPÍTULOS"
+
+[node name="Chapters" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[node name="Title" type="Label" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -540
+offset_right = 960
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+text = "CAPÍTULOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Denial" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -128.5
+offset_right = 960
+offset_bottom = -53.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "1-NEGACIÓN"
+
+[node name="Wrath" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -25
+offset_right = 960
+offset_bottom = 50
+grow_horizontal = 2
+grow_vertical = 2
+text = "2-IRA"
+
+[node name="Bargaining" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = 80.5
+offset_right = 960
+offset_bottom = 155.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "3-NEGOCIACIÓN"
+
+[node name="Depression" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = 178.5
+offset_right = 960
+offset_bottom = 253.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "4-DEPRESIÓN"
+
+[node name="Acceptance" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = 279.5
+offset_right = 960
+offset_bottom = 354.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "5-ACEPTACIÓN"
+
+[node name="GoBack" type="Button" parent="Chapters"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.33425
+offset_top = 410.7631
+offset_right = 237.33425
+offset_bottom = 475.2369
+grow_horizontal = 2
+grow_vertical = 2
+text = "VOLVER"
+
+[node name="Mori" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141
+offset_top = -667.46815
+offset_right = 1779
+offset_bottom = 1193.46815
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.003922)
+texture = SubResource("AtlasTexture_5")
+expand_mode = 1
+stretch_mode = 5
+

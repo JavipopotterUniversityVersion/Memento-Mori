@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://materials/car_surface_outline.tres" id="1"]
+
+[resource]
+resource_name = "Car-Surface"
+next_pass = ExtResource("1")
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.0

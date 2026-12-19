@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "Todo esto suena un poco deprimente ¿verdad?---
+<opt:Si/follow,No/follow>---
+aaa<setMat:pixel/_PixelCount/100>---
+funciona---
+<play:noise> <load:carStop/white/stop:noise>---
+"

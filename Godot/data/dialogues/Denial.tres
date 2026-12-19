@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DialogueText" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+text = "<w:3><setMatColor:pixel/_Filter/white>---
+Escucha...---
+<c:1>Imagínate unos siameses.---
+Rollo, comparten cuerpo y todas esas cosas.---
+<c:0>¿Qué pasa si uno de ellos muere?---
+¿Mueren los dos?¿O solo muere uno?---
+<c:1>Si solo muere uno, que turbio ¿no?---
+<c:0>El otro tendría que cargar con el cadáver
+de su hermano durante el resto de su vida... <w:3>---
+<c:3>Ay, que miedo ¿no?---
+<c:0>Menos mal que no soy siamés.---
+<w:5>---
+<c:2>Hay luna llena...---
+<c:3>Es una noche muy bonita la verdad.---
+<c:1>Oye, aún no te he dado las gracias por acercarme a casa.---
+No entiendo por qué eres tan amable conmigo.---
+Te lo intentaré compensar.---
+Lo siento por ser una molestia<opt:No eres una molestia/follow, No es nada/follow>---
+...<w:2>---
+¿Te has dado cuenta de que las personas mentimos constantemente?---
+Ya no me refiero a solo mentir al resto.---
+Constantemente nos mentimos a nosotros mismos.---
+Para no afrontar la dolorosa verdad.---
+Crees que mentir está bien para evadir el dolor.---
+<opt:Si/follow,No/follow>---
+Ya veo...<w:2>---
+Perdona, me he ido por las ramas y me he puesto a hablar de tonterías que no vienen a cuento.---
+<w:5>---
+En realidad parece algo bastante natural ¿no?---
+Tenemos miedo al sufrimiento por eso queremos negar el dolor.---
+Por eso no creo que pueda juzgar a nadie por mentir, mucho menos a ti.
+<opt:¿Qué insinuas?/follow,¿Crees que miento?/follow>---
+Sé que mientes.---
+Quizás te lo quieres negar, pero mientes.---
+<w:2>---
+Perdón, eso ha sido desagradable de mi parte.---
+Mejor dejemos el tema.---
+<w:4>---
+Oye...---
+¿Te parece bien si paramos un segundo por aquí?---
+Necesito tomar un poco el aire.---
+Y aún nos queda un buen rato.---
+<opt:Me parece bien/follow,Creo que yo también lo necesito/follow>---
+Genial, pues paremos por aquí mismo---
+<w:2>---
+<set:Parade=Denial2><load:CarStop>"

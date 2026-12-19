@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/level.gd" id="1_e"]
+[ext_resource type="Environment" path="res://environments/world.tres" id="2_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/car_player.tscn" id="3_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/moon.tscn" id="4_e"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/road_segment.tscn" id="5_e"]
+[ext_resource type="Script" path="res://scripts/world/treadmill.gd" id="6_e"]
+[ext_resource type="PackedScene" path="res://scenes/systems/dialogue.tscn" id="7_e"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_e"]
+
+[node name="CarDrive" type="Node3D" node_paths=PackedStringArray("dialogue", "mori")]
+script = ExtResource("1_e")
+song = "MainTheme"
+car_noise = true
+dialogue = NodePath("Dialogue")
+mori = NodePath("CarPlayer/Rig/Mori")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_e")
+
+[node name="Global_Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.28, 12.96, -16.42)
+light_color = Color(1, 1, 1, 1)
+light_energy = 7.29
+omni_range = 59.59
+shadow_enabled = true
+
+[node name="Car_Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 1.457128, 0.75)
+light_color = Color(1, 1, 1, 1)
+light_energy = 0.31
+omni_range = 10
+shadow_enabled = true
+
+[node name="Road" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.472295, 6.791408, 4.3)
+script = ExtResource("6_e")
+parts = 15
+speed = 25.0
+
+[node name="HighwayJoinRoad" parent="Road" instance=ExtResource("5_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.314595, -16, 0)
+
+[node name="Moon" parent="." instance=ExtResource("4_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85, 9.21, -14.25)
+
+[node name="CarPlayer" parent="." instance=ExtResource("3_e")]
+
+[node name="Dialogue" parent="." instance=ExtResource("7_e")]
+start_container = "Drive"
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_e")]
+
