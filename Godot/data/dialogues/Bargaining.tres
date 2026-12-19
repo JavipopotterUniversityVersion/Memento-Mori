@@ -4,38 +4,76 @@
 
 [resource]
 script = ExtResource("1")
-text = "<setMatColor:pixel/_Filter/yellow> <channel:1>---
+text = "<setMatColor:pixel/_Filter/yellow><f:Happy><channel:1>---
 Hace frío, sientes la suave brisa del viento---
 <channel:0>---
 <c:2>Hace frío---
 <c:side_eye>Supongo que es lo normal en Noviembre---
 <c:0>Me siento mucho mejor ahora---
 Gracias por parar, realmente lo necesitaba---
-<c:1>¿Uh? ¿Estás bien?---
-Parece que has visto un fantasma---
+<c:3><f:Neutral>¿Uh? ¿Estás bien?---
+<f:Happy>Parece que has visto un fantasma---
 <opt:No entiendo nada/follow>---
-Llevas comportándote de forma rara un buen rato---
-En fin---
-...---
-<w:3>---
-<c:0>En realidad, quería parar aquí por otro motivo...---
-No es que quisiese mentirte, de verdad---
-<c:1>Simplemente me daba vergüenza---
+<f:Neutral>Llevas comportándote de forma rara un buen rato---
+<f:Happy>En fin---
+<e:1><c:1><w:3>---
+<c:3><f:Shame><e:0>En realidad, quería parar aquí por otro motivo...---
+<f:Happy><e:0>No es que quisiese mentirte, de verdad---
+<c:1><e:1><f:Shame>Simplemente me daba vergüenza---
 Hay algo que tengo que decirte...---
 <opt:Basta/follow>---
-¿Eh?---
+<e:0><f:Neutral><c:3>¿Eh?---
 ¿Perdón he dicho algo raro?---
 <opt:No lo hagas/follow>---
 ¿A qué te refieres?---
-Bueno, cierra los ojos---
+<c:0><f:Happy>Bueno, cierra los ojos---
 <opt:No/follow><event:close_eyes><channel:1>---
 No puedes evitar cerrar los ojos...---
-Sientes como te entrega una carta en la mano<c:stand><event:takePosition>---
+Sientes como te entrega una carta en la mano<c:stand><event:takePosition><c:6>---
 <channel:0>---
-Lo siento...<event:open_eyes> <pitch:-1>---
+<f:Neutral>Lo siento...<event:open_eyes> <pitch:-1>---
 Te mentí...<w:2>---
 <opt:No te vayas/follow>---
 Ya es muy tarde---
-No es algo que puedas negociar---
-Gracias por todo...<event:mori><set:Drive=Depression>---
+<e:1>No es algo que puedas negociar---
+<e:0>Gracias por todo...
+<c:FALL>---
+<set:Drive=Depression>---
 <iload:CarDrive>---"
+text_en = "<setMatColor:pixel/_Filter/yellow><f:Happy><channel:1>---
+It’s cold, you feel the soft breeze of the wind---
+<channel:0>---
+<c:2>It’s cold---
+<c:side_eye>I guess that’s normal for November---
+<c:0>I feel much better now---
+Thanks for stopping, I really needed that---
+<c:3><f:Neutral>Huh? Are you okay?---
+<f:Happy>You look like you’ve seen a ghost---
+<opt:I don’t understand anything/follow>---
+<f:Neutral>You’ve been acting strange for a while now---
+<f:Happy>Anyway---
+<e:1><c:1><w:3>---
+<c:3><f:Shame><e:0>Actually, I stopped here for another reason...---
+<f:Happy><e:0>It’s not that I wanted to lie to you, really---
+<c:1><e:1><f:Shame>I was just embarrassed---
+There’s something I need to tell you...---
+<opt:Stop it/follow>---
+<e:0><f:Neutral><c:3>Huh?---
+Sorry, did I say something weird?---
+<opt:Don’t do it/follow>---
+What do you mean?---
+<c:0><f:Happy>Well, close your eyes---
+<opt:No/follow><event:close_eyes><channel:1>---
+You can’t help but close your eyes...---
+You feel them placing a letter in your hand <c:stand><event:takePosition><c:6>---
+<channel:0>---
+<f:Neutral>I’m sorry...<event:open_eyes> <pitch:-1>---
+I lied to you...<w:2>---
+<opt:Don’t leave/follow>---
+It’s already too late---
+<e:1>This isn’t something you can negotiate---
+<e:0>Thank you for everything...---
+<c:FALL>---
+<set:Drive=Depression>---
+<iload:CarDrive>---
+"

@@ -4,31 +4,40 @@
 
 [resource]
 script = ExtResource("1")
-text = "<c:1> <event:silence>¿Te culpas a ti mismo por cosas fuera de tu control?---
-...---
-Oye, no me estabas escuchando <event:unSilence>---
-¿Estás bien?---
-¿Seguro que no quieres parar? <opt:Estábamos fuera/follow>---
-¿Qué? No hemos parado en ningún momento---
-<c:3> Estás perdiendo la cabeza igual que yo jejejsj---
+text = "<c:1><e:0><f:Neutral><event:silence>¿Te culpas a ti mismo por cosas fuera de tu control?<w:2>---
+<f:Angry>Oye, no me estabas escuchando<event:unSilence>---
+<f:Neutral><c:0>¿Estás bien?---
+<c:0>¿Seguro que no quieres parar? <opt:Estábamos fuera/follow>---
+<c:3>¿Qué? No hemos parado en ningún momento---
+<f:Happy>Estás perdiendo la cabeza igual que yo jejejsj---
 <opt:¿Igual que tú?/follow>---
-<c:3>Es broma idiota---
-<c:0> <w:3>---
-<c:2> Entonces...<w:2>---
-¿Te culpas a ti mismo por cosas fuera de tu control?<opt:¿A qué te refieres?/follow>---
-Es que el otro día vi como atropellaban a una liebre---
-Fue muy rápido pero no pude evitar sentir que pude hacer algo---
-¿Y si hubiese llegado antes para apartarla de la carretera?---
-En realidad sé que no es mi culpa---
-Pero no puedo evitar sentirme mal---
-Por eso te preguntaba---
-¿Es normal sentirse así? <opt:Yo también me siento así a veces/follow, No le suelo dar vueltas/follow>---
-Ya veo...---
+<c:3><f:Confident>Es broma idiota---
+<c:2><f:Happy><w:3>---
+<e:1>Entonces...<w:2>---
+<c:3><e:0><f:Neutral>¿Te culpas a ti mismo por cosas fuera de tu control?<opt:¿A qué te refieres?/follow>---
 Creo que suelo asumir la culpa de todo lo malo que me rodea---
-...---
-<w:3>---
-<c:0>Estoy algo cansada---
-¿Podríamos parar por aquí?---
-Necesito tomar un poco el aire---
+<w:3><e:1>---
+<c:2><e:0>Estoy algo cansada---
+<c:1>¿Podríamos parar por aquí?---
+<e:1>Necesito tomar un poco el aire---
 <opt:¿Tengo opción?/follow>---
-Ehm... Claro, no hace falta que paremos<iload:Void><event:silence> si no quieres---"
+<e:0><c:3>Ehm... Claro, no hace falta que paremos<iload:Void><event:silence> si no quieres---"
+text_en = "<c:1><e:0><f:Neutral><event:silence>Do you blame yourself for things out of your control?<w:2>---
+<f:Angry>Hey, you weren’t listening to me<event:unSilence>---
+<f:Neutral><c:0>Are you okay?---
+<c:0>Are you sure you don’t want to stop? <opt:We were already outside/follow>---
+<c:3>What? We haven’t stopped at any point---
+<f:Happy>You’re losing your mind just like I am hehejsj---
+<opt:Just like you?/follow>---
+<c:3><f:Confident>Just kidding, idiot---
+<c:2><f:Happy><w:3>---
+<e:1>So then...<w:2>---
+<c:3><e:0><f:Neutral>Do you blame yourself for things out of your control?<opt:What do you mean?/follow>---
+I think I tend to take the blame for everything bad around me---
+<w:3><e:1>---
+<c:2><e:0>I’m a bit tired---
+<c:1>Could we stop here for a bit?---
+<e:1>I need some fresh air---
+<opt:Do I have a choice?/follow>---
+<e:0><c:3>Uhm... Sure, we don’t have to stop<iload:Void><event:silence> if you don’t want
+"

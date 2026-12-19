@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_e"]
 [ext_resource type="Theme" path="res://ui/menu_theme.tres" id="2_e"]
 [ext_resource type="Material" path="res://materials/canvas_fog.tres" id="3_e"]
+[ext_resource type="Script" path="res://scripts/ui/localized_text.gd" id="4_e"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 layer = 10
@@ -31,15 +32,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -540
-offset_right = 960
-offset_bottom = 25
+offset_left = -955.92
+offset_top = -434.4
+offset_right = 964.08
+offset_bottom = -79.2
 grow_horizontal = 2
 grow_vertical = 2
 text = "PAUSA"
+theme_override_font_sizes/font_size = 146
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("4_e")
+spanish = "PAUSA"
+english = "PAUSE"
 
 [node name="Resume" type="Button" parent="Root"]
 anchors_preset = 8
@@ -47,13 +52,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -760
-offset_top = -116.59995
-offset_right = 760
-offset_bottom = 146.78955
+offset_left = -960
+offset_top = -136.2
+offset_right = 960
+offset_bottom = 117
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TransparentButton"
 text = "REANUDAR"
+theme_override_font_sizes/font_size = 72
+script = ExtResource("4_e")
+spanish = "REANUDAR"
+english = "RESUME"
 
 [node name="MainMenu" type="Button" parent="Root"]
 anchors_preset = 8
@@ -61,11 +71,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -760
-offset_top = 179.89105
-offset_right = 760
-offset_bottom = 449.09405
+offset_left = -960
+offset_top = 19.32
+offset_right = 960
+offset_bottom = 294.12
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TransparentButton"
 text = "MENÚ PRINCIPAL"
+theme_override_font_sizes/font_size = 72
+script = ExtResource("4_e")
+spanish = "MENÚ PRINCIPAL"
+english = "MAIN MENU"
 

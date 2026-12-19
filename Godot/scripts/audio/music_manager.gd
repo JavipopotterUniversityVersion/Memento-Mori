@@ -1,20 +1,20 @@
-## Port de SimpleAudioManager.Manager + SimpleAudioManagerHandler ("MusicChannel_1").
-## Reproduce canciones con "reverb tail": la siguiente vuelta del loop empieza
-## `reverb_tail` segundos antes del final y la anterior suena hasta acabar.
+## Port del AudioChannel "MusicChannel" de la rama Rig-tests (antes SimpleAudioManager).
+## Al cambiar de canción hace fade out de la actual y fade in de la nueva (fadeTime 0.5 s).
+## Loop simple, sin "reverb tail" (se deja el mecanismo por si se quiere volver a usar).
 ## Unity admite pitch negativo (audio al revés); aquí se emula con una versión invertida del clip.
 extends Node
 
 const SONGS := {
 	"MainTheme": {"clips": ["res://assets/audio/music/rainy_day_intensity_1.ogg"], "reverb_tail": 0.0},
-	"MoriTheme": {"clips": ["res://assets/audio/music/thoughtful_sunday_intensity_1.ogg"], "reverb_tail": 6.0},
-	"MenuTheme": {"clips": ["res://assets/audio/music/club_dizzy_intensity_1.ogg"], "reverb_tail": 3.206},
+	"MoriTheme": {"clips": ["res://assets/audio/music/thoughtful_sunday_intensity_1.ogg"], "reverb_tail": 0.0},
+	"MenuTheme": {"clips": ["res://assets/audio/music/club_dizzy_intensity_1.ogg"], "reverb_tail": 0.0},
 	"CarNoise": {"clips": ["res://assets/audio/sfx/car_noise.ogg"], "reverb_tail": 0.0},
 }
 const REVERSED_DIR := "res://assets/audio/music/reversed/"
 
 @export var loop_current_song := true
 @export var max_volume := 1.0
-@export var default_song_blend_duration := 0.0
+@export var default_song_blend_duration := 0.5
 @export var default_intensity_blend_duration := 1.0
 
 var _pool: Array[AudioStreamPlayer] = []
@@ -83,6 +83,8 @@ func set_pitch(pitch: float) -> void:
 
 func _compute_loop_at(start_time: float) -> float:
 	var tail: float = SONGS[_current_song].reverb_tail
+	if tail <= 0.0:
+		return -1.0  # loop simple: se relanza en _on_source_finished
 	var length := _current.stream.get_length()
 	return maxf(length - tail, start_time + 0.05)
 
@@ -123,6 +125,7 @@ func _next_source() -> AudioStreamPlayer:
 			return p
 	var p := AudioStreamPlayer.new()
 	p.bus = "Master"
+	p.finished.connect(_on_source_finished.bind(p))
 	add_child(p)
 	_pool.append(p)
 	return p
@@ -147,3 +150,7 @@ func _fade(source: AudioStreamPlayer, from: float, to: float, duration: float) -
 				_current = null
 				_loop_at = -1.0
 			source.stop())
+
+func _on_source_finished(source: AudioStreamPlayer) -> void:
+	if source == _current and loop_current_song and not _paused and not _current.get_meta("reversed", false):
+		source.play()

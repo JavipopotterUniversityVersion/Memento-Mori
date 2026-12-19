@@ -3,6 +3,8 @@
 extends CanvasLayer
 
 const SCENES := {
+	"languageselection": "res://scenes/language_selection.tscn",
+	"languageselectionscene": "res://scenes/language_selection.tscn",
 	"mainmenu": "res://scenes/main_menu.tscn",
 	"cardrive": "res://scenes/car_drive.tscn",
 	"carstop": "res://scenes/car_stop.tscn",
@@ -43,6 +45,22 @@ func load_scene(scene_name: String, white: bool = false, action: Callable = Call
 	if action.is_valid():
 		action.call()
 	_change(scene_name)
+
+func is_loading() -> bool:
+	return _loading
+
+## SceneLoader.Quit() (Rig-tests): fundido a negro y cerrar el juego.
+func quit() -> void:
+	if _loading:
+		return
+	_loading = true
+	_kill()
+	fade_rect.color = Color(0, 0, 0, fade_rect.color.a)
+	_tween = create_tween()
+	_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_tween.tween_property(fade_rect, "color:a", 1.0, 1.0)
+	await _tween.finished
+	get_tree().quit()
 
 func load_scene_instantly(scene_name: String) -> void:
 	if _stop_audio_on_load:

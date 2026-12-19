@@ -4,25 +4,48 @@
 
 [resource]
 script = ExtResource("1")
-text = "<setMatColor:pixel/_Filter/red>¿Hola?---
+text = "<setMatColor:pixel/_Filter/red><c:0><f:Neutral>¿Hola?---
 ¿Estás bien?---
-¿Estabas disociando? jejeje---
+<f:Happy>¿Estabas disociando? jejeje---
 ¿En qué pensabas?---
 <opt:Nada en especial/follow>---
-¿No?---
+<f:Neutral>¿No?---
 Bueno...---
-<w:3>---
-Oye, aún no te he dado las gracias por acercarme a casa.---
-No entiendo por qué eres tan amable conmigo.---
-Te lo intentaré compensar.---
-Lo siento por ser una molestia.---
+<c:2><w:3>---
+<c:1><f:Happy>Oye, aún no te he dado las gracias por acercarme a casa.---
+<f:Neutral>No entiendo por qué eres tan amable conmigo.---
+<f:Happy>Te lo intentaré compensar.---
+<f:Neutral>Lo siento por ser una molestia.---
 ...---
-<w:4>---
-Aún nos queda un buen rato de viaje---
+<c:2><w:4>---
+<c:0>Aún nos queda un buen rato de viaje---
 ¿Te parece bien hacemos una parada para tomar el aire?---
 <opt:No/follow>---
 ¿Seguro?<pitch:-1>---
-Bueno, lo que tú digas<c:insane><pitch:-1.5> <w:0,5> <setMat:pixel/_PixelCount/128>---
-Bueno, lo que tú digas<pitch:-2> <w:0,25> <w:0,5> <setMat:pixel/_PixelCount/64>---
-Bueno, lo que tú digas<pitch:-3> <w:0,125> <w:0,5> <setMat:pixel/_PixelCount/32>---
-Bueno, lo que tú digas<set:Parade=Wrath2> <pitch:1> <setMat:pixel/_PixelCount/256> <iload:CarStop>---"
+Bueno, lo que tú digas<f:Insane><pitch:-1.5><pitch:Beep/2><w:0,5> <setMat:pixel/_PixelCount/128>---
+Bueno, lo que tú digas<pitch:-0.5><pitch:Beep/1,5><w:0,25><setMat:pixel/_PixelCount/64>---
+Bueno, lo que tú digas<pitch:-0.2><pitch:Beep/0,5><w:0,125><setMat:pixel/_PixelCount/32>---
+<charTime:0,1>Bueno, lo que tú digas<set:Parade=Wrath2><charTime:0,035><pitch:Beep/1><pitch:1> <setMat:pixel/_PixelCount/256><iload:CarStop>---"
+text_en = "<setMatColor:pixel/_Filter/red><c:0><f:Neutral>Hello?---
+Are you okay?---
+<f:Happy>Were you dissociating? Hehe---
+What were you thinking about?---
+<opt:Nothing in particular/follow>---
+<f:Neutral>No?---
+Well...---
+<c:2><w:3>---
+<c:1><f:Happy>Hey, I haven’t thanked you yet for walking me home.---
+<f:Neutral>I don’t understand why you’re so kind to me.---
+<f:Happy>I’ll try to make it up to you.---
+<f:Neutral>Sorry for being a bother.---
+...---
+<c:2><w:4>---
+<c:0>We still have a long way to go---
+Would you mind if we stopped for a bit to get some fresh air?---
+<opt:No/follow>---
+Are you sure?<pitch:-1>---
+Well, if you say so<f:Insane><pitch:-1.5><pitch:Beep/2><w:0,5> <setMat:pixel/_PixelCount/128>---
+Well, if you say so<pitch:-0.5><pitch:Beep/1,5><w:0,25><setMat:pixel/_PixelCount/64>---
+Well, if you say so<pitch:-0.2><pitch:Beep/0,5><w:0,125><setMat:pixel/_PixelCount/32>---
+<charTime:0,1>Well, if you say so<set:Parade=Wrath2><charTime:0,035><pitch:Beep/1><pitch:1> <setMat:pixel/_PixelCount/256><iload:CarStop>---
+"

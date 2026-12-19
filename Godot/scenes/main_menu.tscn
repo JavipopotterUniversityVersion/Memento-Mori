@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_e"]
 [ext_resource type="Theme" path="res://ui/menu_theme.tres" id="2_e"]
 [ext_resource type="Material" path="res://materials/canvas_fog.tres" id="3_e"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Mori_Def.png" id="4_e"]
+[ext_resource type="Script" path="res://scripts/ui/localized_text.gd" id="6_e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5"]
 atlas = ExtResource("4_e")
@@ -40,13 +41,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -540
-offset_right = 960
-offset_bottom = 25
+offset_left = -959.496
+offset_top = -452.64
+offset_right = 964.104
+offset_bottom = 34.56
 grow_horizontal = 2
 grow_vertical = 2
 text = "MEMENTO MORI"
+theme_override_font_sizes/font_size = 179
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -56,13 +58,18 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -116.5999
-offset_right = 960
-offset_bottom = 95.2613
+offset_left = -959.28
+offset_top = -74.04
+offset_right = 970.32
+offset_bottom = 75.96
 grow_horizontal = 2
 grow_vertical = 2
-text = "EMPEZAR"
+theme_type_variation = &"TransparentButton"
+text = "Empezar"
+theme_override_font_sizes/font_size = 75
+script = ExtResource("6_e")
+spanish = "Empezar"
+english = "START"
 
 [node name="Chapters" type="Button" parent="Main"]
 anchors_preset = 8
@@ -70,13 +77,37 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = 148.0694
-offset_right = 960
-offset_bottom = 359.9306
+offset_left = -959.28
+offset_top = 45
+offset_right = 970.32
+offset_bottom = 195
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TransparentButton"
 text = "CAPÍTULOS"
+theme_override_font_sizes/font_size = 75
+script = ExtResource("6_e")
+spanish = "CAPÍTULOS"
+english = "CHAPTERS"
+
+[node name="Exit" type="Button" parent="Main"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222
+offset_top = 199.8
+offset_right = 222
+offset_bottom = 260.52
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TransparentButton"
+text = "SALIR"
+theme_override_font_sizes/font_size = 75
+script = ExtResource("6_e")
+spanish = "SALIR"
+english = "EXIT"
 
 [node name="Chapters" type="Control" parent="."]
 anchors_preset = 15
@@ -92,13 +123,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -540
-offset_right = 960
-offset_bottom = 25
+offset_left = -958.8
+offset_top = -443.136
+offset_right = 958.8
+offset_bottom = -180.096
 grow_horizontal = 2
 grow_vertical = 2
 text = "CAPÍTULOS"
+theme_override_font_sizes/font_size = 198
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -108,13 +140,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -128.5
-offset_right = 960
-offset_bottom = -53.5
+offset_left = -877.68
+offset_top = -192.36
+offset_right = 877.68
+offset_bottom = -117.48
 grow_horizontal = 2
 grow_vertical = 2
 text = "1-NEGACIÓN"
+theme_override_font_sizes/font_size = 51
 
 [node name="Wrath" type="Button" parent="Chapters"]
 anchors_preset = 8
@@ -122,13 +155,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = -25
-offset_right = 960
-offset_bottom = 50
+offset_left = -877.68
+offset_top = -88.968
+offset_right = 877.68
+offset_bottom = -14.088
 grow_horizontal = 2
 grow_vertical = 2
 text = "2-IRA"
+theme_override_font_sizes/font_size = 51
 
 [node name="Bargaining" type="Button" parent="Chapters"]
 anchors_preset = 8
@@ -136,13 +170,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = 80.5
-offset_right = 960
-offset_bottom = 155.5
+offset_left = -877.68
+offset_top = 16.44
+offset_right = 877.68
+offset_bottom = 91.32
 grow_horizontal = 2
 grow_vertical = 2
 text = "3-NEGOCIACIÓN"
+theme_override_font_sizes/font_size = 51
 
 [node name="Depression" type="Button" parent="Chapters"]
 anchors_preset = 8
@@ -150,13 +185,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = 178.5
-offset_right = 960
-offset_bottom = 253.5
+offset_left = -877.68
+offset_top = 114.336
+offset_right = 877.68
+offset_bottom = 189.216
 grow_horizontal = 2
 grow_vertical = 2
 text = "4-DEPRESIÓN"
+theme_override_font_sizes/font_size = 51
 
 [node name="Acceptance" type="Button" parent="Chapters"]
 anchors_preset = 8
@@ -164,13 +200,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -960
-offset_top = 279.5
-offset_right = 960
-offset_bottom = 354.5
+offset_left = -877.68
+offset_top = 215.256
+offset_right = 877.68
+offset_bottom = 290.136
 grow_horizontal = 2
 grow_vertical = 2
 text = "5-ACEPTACIÓN"
+theme_override_font_sizes/font_size = 51
 
 [node name="GoBack" type="Button" parent="Chapters"]
 anchors_preset = 8
@@ -178,13 +215,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -237.33425
-offset_top = 410.7631
-offset_right = 237.33425
-offset_bottom = 475.2369
+offset_left = -237
+offset_top = 359.88
+offset_right = 237
+offset_bottom = 439.8
 grow_horizontal = 2
 grow_vertical = 2
 text = "VOLVER"
+theme_override_font_sizes/font_size = 51
 
 [node name="Mori" type="TextureRect" parent="."]
 anchors_preset = 8

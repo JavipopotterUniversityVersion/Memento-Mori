@@ -15,15 +15,15 @@ signal char_written
 @export var channels: Array[Label] = []
 @export var time_between_chars := 0.035
 @export var time_between_lines := 1.0
-## Sprite de Mori (MoriSprite) al que se le cambia la cara con <c:...>.
-@export var sprite_target: Node
+## Mori 3D (MoriController): poses <c:...>, caras <f:...>, ojos <e:...> y boca al hablar.
+@export var mori: MoriController
 ## LineGuide (la línea que une a Mori con el texto). En Unity estaba desactivado en el prefab.
 @export var line_guide: Node3D
 ## Contenedor (GameState.containers) que se reproduce al entrar en la escena. Vacío = ninguno.
 @export var start_container := ""
 
 const COLORS := {
-	"red": Color(0.7660377, 0.18888903, 0.18355994, 1),
+	"red": Color(0.85490197, 0.5647059, 0.56078434, 1),
 	"blue": Color(0.42229262, 0.5831496, 0.86415094, 1),
 	"yellow": Color(0.86415094, 0.77243483, 0.33750796, 1),
 	"white": Color(1, 1, 1, 1),
@@ -69,11 +69,13 @@ func _skipping() -> bool:
 	return Input.is_action_pressed("skip_dialogue")
 
 func _wait(seconds: float, id: int) -> bool:
+	if not is_inside_tree():
+		return false  # la escena se ha descargado: se corta el diálogo
 	if _skipping():
 		await get_tree().process_frame
 	else:
 		await get_tree().create_timer(seconds, false).timeout
-	return id == _run_id
+	return id == _run_id and is_inside_tree()
 
 ## Convierte una línea en segmentos de texto y comandos. Resuelve <if:x>...</x> con los bools locales.
 func _parse_line(line: String) -> Array:
@@ -152,12 +154,26 @@ func _run(dialogue: String, id: int) -> void:
 				shown += 1
 				if label:
 					label.visible_characters = shown
-				if c != " " and c != "\n" and not _skipping():
+				# Rig-tests: el pitido y la boca solo en el canal 0 (Mori) y no con espacios ni puntos.
+				if c != " " and c != "\n" and c != "." and not _skipping() and channel_index == 0:
 					char_written.emit()
 					AudioPerformer.play("Beep")
-				if not await _wait(time_between_chars, id):
+					if mori:
+						mori.talk()
+				# Pausa más larga tras un punto (0.2 s) o una coma (0.15 s).
+				var delay := time_between_chars
+				if shown < full.length():
+					if c == ".":
+						delay = 0.2
+					elif c == ",":
+						delay = 0.15
+				if not await _wait(delay, id):
 					return
+		if mori:
+			mori.stop_talking()
 		while _stop:
+			if not is_inside_tree():
+				return
 			await get_tree().process_frame
 			if id != _run_id:
 				return
@@ -179,10 +195,21 @@ func read_command(command: String) -> void:
 	var arg := parts[1].strip_edges() if parts.size() > 1 else ""
 	match value:
 		"c":
-			if sprite_target:
-				sprite_target.call("set_face", arg)
+			if mori:
+				mori.set_trigger(arg)
+		"f":
+			if mori:
+				mori.set_current_face(arg)
+		"e":
+			if mori:
+				mori.move_eyes(arg.to_int())
 		"pitch":
-			MusicManager.set_pitch(_to_float(arg))
+			# <pitch:Beep/1,5> cambia el pitch central de un SoundPlayer; <pitch:-1> el de la música.
+			if "/" in arg:
+				var sub := arg.split("/")
+				AudioPerformer.set_pitch_center(sub[0], _to_float(sub[1]))
+			else:
+				MusicManager.set_pitch(_to_float(arg))
 		"event":
 			_handle_event(arg)
 		"w":

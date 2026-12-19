@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/language_selection.gd" id="1_e"]
+[ext_resource type="Theme" path="res://ui/menu_theme.tres" id="2_e"]
+[ext_resource type="Material" path="res://materials/canvas_fog.tres" id="3_e"]
+
+[node name="LanguageSelection" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_e")
+script = ExtResource("1_e")
+
+[node name="Panel" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+material = ExtResource("3_e")
+color = Color(0.101887, 0.101887, 0.101887, 1)
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960
+offset_top = -354.864
+offset_right = 960
+offset_bottom = -234.864
+grow_horizontal = 2
+grow_vertical = 2
+text = "Select Language:"
+theme_override_font_sizes/font_size = 86
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spanish" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480
+offset_top = -230.4
+offset_right = 480
+offset_bottom = -110.4
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TransparentButton"
+text = "Spanish"
+theme_override_font_sizes/font_size = 75
+
+[node name="English" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480
+offset_top = -110.4
+offset_right = 480
+offset_bottom = 9.6
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TransparentButton"
+text = "English"
+theme_override_font_sizes/font_size = 75
+

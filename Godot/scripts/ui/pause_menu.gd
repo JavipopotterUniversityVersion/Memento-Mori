@@ -12,7 +12,8 @@ func _ready() -> void:
 	$Root/MainMenu.pressed.connect(_on_main_menu)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
+	# MenuHandler (Rig-tests): Esc no hace nada mientras se carga una escena.
+	if event.is_action_pressed("pause") and not SceneLoader.is_loading():
 		toggle()
 		get_viewport().set_input_as_handled()
 

@@ -8,7 +8,7 @@ extends Node3D
 ## Ruido del coche (SoundPlayer "CarNoise" de AudioPerformer).
 @export var car_noise := false
 @export var dialogue: DialogueInterpreter
-## Mori de la escena (Sprite3D con MoriSprite).
+## Mori de la escena (raíz de mori.tscn; el modelo 3D con MoriController es su hijo Mori3D).
 @export var mori: Node3D
 ## Nodo al que se pega el bocadillo de texto (vacío = el "_start" de Mori).
 @export var text_origin: Node3D
@@ -34,7 +34,10 @@ func _ready() -> void:
 		return
 	dialogue.dialogue_event.connect(_on_dialogue_event)
 	if mori:
-		dialogue.sprite_target = mori
+		var controller: MoriController = mori.get("controller")
+		if controller == null:
+			controller = mori.find_child("Mori3D", true, false) as MoriController
+		dialogue.mori = controller
 		var options := mori.get_node_or_null("Options")
 		if options and options.has_method("set_interpreter"):
 			options.set_interpreter(dialogue)
@@ -55,7 +58,14 @@ func _on_dialogue_event(event_name: String) -> void:
 			if mori:
 				mori.visible = false
 				mori.process_mode = Node.PROCESS_MODE_DISABLED
-		"mori", "takePosition":
+		"takePosition":
+			# Mori-Move.anim: Mori se coloca delante del coche. La animación fija la rotación,
+			# así que deja de mirar al jugador.
+			if "look_at_player" in mori:
+				mori.look_at_player = false
 			var anim := _mori_anim()
 			if anim:
 				anim.play(event_name)
+		"mori":
+			# En Rig-tests el estado "mori" (caída) se quitó del Animator: la caída va con <c:FALL>.
+			pass

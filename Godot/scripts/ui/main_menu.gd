@@ -1,6 +1,6 @@
 ## Port de MainMenuCanvas.prefab + la escena MainMenu.
-## Nota: en Unity los botones "2-IRA" y "3-NEGOCIACIÓN" tenían el método vacío y no
-## guardaban el diálogo; aquí se corrige para que cada capítulo cargue el suyo.
+## Rig-tests: nuevo diseño, textos traducidos (localized_text.gd) y botón SALIR
+## (SceneLoader.Quit: fundido y cerrar el juego).
 extends Control
 
 const CHAPTERS := {
@@ -23,6 +23,7 @@ func _ready() -> void:
 	chapters_panel.visible = false
 	$Main/Start.pressed.connect(_load_chapter.bind("Denial"))
 	$Main/Chapters.pressed.connect(_show_chapters.bind(true))
+	$Main/Exit.pressed.connect(SceneLoader.quit)
 	$Chapters/GoBack.pressed.connect(_show_chapters.bind(false))
 	for chapter in CHAPTERS:
 		($Chapters.get_node(chapter) as Button).pressed.connect(_load_chapter.bind(chapter))

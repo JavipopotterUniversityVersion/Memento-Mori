@@ -33,6 +33,13 @@ light_energy = 0.31
 omni_range = 10
 shadow_enabled = true
 
+[node name="Car_Light2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.377, 1.457, 0.287)
+light_color = Color(1, 1, 1, 1)
+light_energy = 0.31
+omni_range = 10
+shadow_enabled = true
+
 [node name="Road" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.472295, 6.791408, 4.3)
 script = ExtResource("6_e")

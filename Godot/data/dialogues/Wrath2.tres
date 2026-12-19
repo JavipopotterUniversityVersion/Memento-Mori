@@ -4,16 +4,29 @@
 
 [resource]
 script = ExtResource("1")
-text = "<c:3>Hace una noche preciosa---
-Hay tantas estrellas---
+text = "<c:2><e:0><f:Happy>Hace una noche preciosa---
+<e:1>Hay tantas estrellas---
 <opt:No hay ninguna estrella/follow>---
-<c:0>Sí las hay pero no las vemos---
-<c:1>En realidad no, no las hay pero sí las vemos---
-Muchas de las estrellas que ves murieron hace millones de años---
+<c:0><e:0>Sí las hay pero no las vemos---
+<c:1><f:Neutral>En realidad no, no las hay pero sí las vemos---
+<c:0><f:Happy>Muchas de las estrellas que ves murieron hace millones de años---
 Pero estaban tan lejos que su luz aún nos llega---
-<c:2>Es como una imagen del pasado---
-Un recuerdo vívido de tiempos anteriores---
+<c:2><f:Neutral>Es como una imagen del pasado---
+Un recuerdo vívido de tiempos anteriores--- 
 <opt:¿No estabamos en el coche?/follow>---
-<c:side_eye>¿Eh? Claro, pero acordamos que pararíamos aquí---<c:1>
-En realidad tengo algo que decirte...<set:Drive=Wrath3> <iload:CarDrive>
+¿Eh? Claro, pero<e:1> acordamos que pararíamos aquí---<c:1><f:Neutral><e:0>
+En realidad tengo algo que decirte...<f:Insane><set:Drive=Wrath3> <iload:CarDrive>
+"
+text_en = "<c:2><e:0><f:Happy>It’s a beautiful night---
+<e:1>There are so many stars---
+<opt:There aren't any stars/follow>---
+<c:0><e:0>Yes, there are, we just can’t see them---
+<c:1><f:Neutral>Actually no, there aren’t any, but we still see them---
+<c:0><f:Happy>Many of the stars you see died millions of years ago---
+But they were so far away that their light is still reaching us---
+<c:2><f:Neutral>It’s like an image from the past---
+A vivid memory from long ago---
+<opt:Weren’t we in the car?/follow>---
+Huh? Of course, but<e:1> we agreed we’d stop here---<c:1><f:Neutral><e:0>
+Actually, there’s something I need to tell you...<f:Insane><set:Drive=Wrath3> <iload:CarDrive>---
 "

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/mori_face.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/face/eyes/Neutral_eyes.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/face/eyebrows/Neutral_eyebrows.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/face/mouths/Smile.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/face/eyes/Pupils.png" id="5"]
+
+[resource]
+resource_name = "CurrentFace"
+shader = ExtResource("1")
+shader_parameter/eyes = ExtResource("2")
+shader_parameter/eyebrows = ExtResource("3")
+shader_parameter/mouth = ExtResource("4")
+shader_parameter/pupils = ExtResource("5")
+shader_parameter/r_rot = -0.48
+shader_parameter/l_rot = 1.19
+shader_parameter/custom_eye_color = false
+shader_parameter/eye_color = Color(0, 0, 0, 1)

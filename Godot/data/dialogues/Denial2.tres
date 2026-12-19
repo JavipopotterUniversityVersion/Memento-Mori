@@ -7,25 +7,51 @@ script = ExtResource("1")
 text = "<channel:1>---
 Hace frío, sientes la suave brisa del viento---
 <channel:0>---
-No se ve ni una estrella hoy---
-<c:2>Una pena, sería muy romántico...---
-<opt:¿Romántico?/follow>
-Uh...---
-<c:3>No he dicho nada, olvídalo---
+<c:2><f:Neutral>No se ve ni una estrella hoy---
+<e:1>Una pena, sería muy romántico...---
+<opt:¿Romántico?/follow><e:0>Uh...---
+<c:3><f:Happy>No he dicho nada, olvídalo---
 <c:0>En realidad, quería parar aquí por otro motivo...---
-No es que quisiese mentirte, de verdad---
-<c:1>Simplemente me daba vergüenza---
+<f:Neutral><c:1>No es que quisiese mentirte, de verdad---
+<e:1><f:Shame>Simplemente me daba vergüenza---
 Hay algo que tengo que decirte...---
 ...---
 <w:3>---
-Cierra los ojos, y no los abras por favor...---
-<event:close_eyes> <channel:1>---
-Sientes como te entrega una carta en la mano<c:stand><event:takePosition>---
+<e:0><f:Neutral>Cierra los ojos, y no los abras por favor...---
+<event:close_eyes><channel:1>---<play:paper>
+Sientes como te entrega una carta en la mano<c:STAND><event:takePosition>---
 <channel:0>---
 Lo siento...<event:open_eyes> <pitch:-1>---
 Te mentí...<w:2>---
 Gracias por todo, de verdad---
 Adiós<w:2>---
-<event:mori>---
-<w:3><play:noise>---
+<c:FALL>---
+<play:windRiser><w:2>---
+<play:noise>---
 <set:Drive=Wrath><pitch:1><load:carDrive/white>"
+text_en = "<channel:1>---
+It’s cold, you feel the soft breeze of the wind---
+<channel:0>---
+<c:2><f:Neutral>You can't see a single star tonight---
+<e:1>What a shame, it would’ve been so romantic...---
+<opt:Romantic?/follow><e:0>Uh...---
+<c:3><f:Happy>I didn’t say anything, forget it---
+<c:0>Actually, I stopped here for another reason...---
+<f:Neutral><c:1>It’s not that I wanted to lie to you, really---
+<e:1><f:Shame>I was just embarrassed---
+There’s something I need to tell you...---
+...---
+<w:3>---
+<e:0><f:Neutral>Close your eyes, and please don’t open them...---
+<event:close_eyes><channel:1>---<play:paper>
+You feel them placing a letter in your hand <c:STAND><event:takePosition>---
+<channel:0>---
+I’m sorry...<event:open_eyes> <pitch:-1>---
+I lied to you...<w:2>---
+Thank you for everything, really---
+Goodbye<w:2>---
+<c:FALL>---
+<play:windRiser><w:2>---
+<play:noise>---
+<set:Drive=Wrath><pitch:1><load:carDrive/white>
+"

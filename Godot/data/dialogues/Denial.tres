@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 text = "<w:3><setMatColor:pixel/_Filter/white>---
-Escucha...---
+<e:0><f:Happy>Escucha...---
 <c:1>Imagínate unos siameses.---
 Rollo, comparten cuerpo y todas esas cosas.---
 <c:0>¿Qué pasa si uno de ellos muere?---
@@ -15,38 +15,85 @@ Rollo, comparten cuerpo y todas esas cosas.---
 de su hermano durante el resto de su vida... <w:3>---
 <c:3>Ay, que miedo ¿no?---
 <c:0>Menos mal que no soy siamés.---
-<w:5>---
-<c:2>Hay luna llena...---
+<c:2><w:4>---
+<e:1>Hay luna llena...---
 <c:3>Es una noche muy bonita la verdad.---
-<c:1>Oye, aún no te he dado las gracias por acercarme a casa.---
+<c:1><e:0>Oye, aún no te he dado las gracias por acercarme a casa.---
 No entiendo por qué eres tan amable conmigo.---
-Te lo intentaré compensar.---
-Lo siento por ser una molestia<opt:No eres una molestia/follow, No es nada/follow>---
+<e:1>Te lo intentaré compensar.---
+<e:0>Lo siento por ser una molestia<opt:No eres una molestia/follow, No es nada/follow>---
 ...<w:2>---
-¿Te has dado cuenta de que las personas mentimos constantemente?---
+<e:1><f:Neutral>¿Te has dado cuenta de que las personas mentimos constantemente?---
 Ya no me refiero a solo mentir al resto.---
 Constantemente nos mentimos a nosotros mismos.---
 Para no afrontar la dolorosa verdad.---
-Crees que mentir está bien para evadir el dolor.---
+<e:0>Crees que mentir está bien para evadir el dolor.---
 <opt:Si/follow,No/follow>---
-Ya veo...<w:2>---
-Perdona, me he ido por las ramas y me he puesto a hablar de tonterías que no vienen a cuento.---
-<w:5>---
-En realidad parece algo bastante natural ¿no?---
+<e:1>Ya veo...<w:2>---
+<e:0>Perdona, me he ido por las ramas y me he puesto a hablar de tonterías que no vienen a cuento.---
+<c:SIDE><w:5>---
+<e:1>En realidad parece algo bastante natural ¿no?---
 Tenemos miedo al sufrimiento por eso queremos negar el dolor.---
-Por eso no creo que pueda juzgar a nadie por mentir, mucho menos a ti.
+<c:0><e:0>Por eso no creo que pueda juzgar a nadie por mentir, mucho menos a ti.
 <opt:¿Qué insinuas?/follow,¿Crees que miento?/follow>---
-Sé que mientes.---
+<e:0><f:Neutral>Sé que mientes.---
 Quizás te lo quieres negar, pero mientes.---
 <w:2>---
-Perdón, eso ha sido desagradable de mi parte.---
-Mejor dejemos el tema.---
+<e:1><f:Shame>Perdón, eso ha sido desagradable de mi parte.---
+<f:Neutral><c:SIDE><e:0>Mejor dejemos el tema.---
 <w:4>---
-Oye...---
-¿Te parece bien si paramos un segundo por aquí?---
+<e:0><c:0>Oye...---
+<f:Happy>¿Te parece bien si paramos un segundo por aquí?---
 Necesito tomar un poco el aire.---
-Y aún nos queda un buen rato.---
+<f:Neutral>Y aún nos queda un buen rato.---
 <opt:Me parece bien/follow,Creo que yo también lo necesito/follow>---
-Genial, pues paremos por aquí mismo---
+<f:Happy>Genial, pues paremos por aquí mismo---
 <w:2>---
 <set:Parade=Denial2><load:CarStop>"
+text_en = "<w:3><setMatColor:pixel/_Filter/white>---
+<e:0><f:Happy>Listen...---
+<c:1>Imagine this conjoined twins.---
+They share a body and all that stuff.---
+<c:0>What happens if one of them dies?---
+Do they both die? Or just one of them?---
+<c:1>If only one dies, that’s pretty messed up, isn’t it?---
+<c:0>The other one would have to carry their sibling’s corpse
+for the rest of their life... <w:3>---
+<c:3>That’s scary, isn’t it?---
+<c:0>Good thing I’m not a conjoined twin.---
+<w:5>---
+<c:2><e:1>There’s a full moon...---
+<c:3>It’s actually a really beautiful night.---
+<c:1><e:0>Hey, I haven’t thanked you yet for walking me home.---
+I don’t understand why you’re so nice to me.---
+<e:1>I’ll try to make it up to you.---
+<e:0>Sorry for being a bother<opt:You're not a bother/follow,It's nothing/follow>---
+...<w:2>---
+<e:1><f:Neutral>Have you realized that people lie all the time?---
+I’m not just talking about lying to others.---
+We constantly lie to ourselves.---
+To avoid facing the painful truth.---
+<e:0>You think it’s okay to lie to avoid pain.---
+<opt:Yes/follow,No/follow>---
+<e:1>I see...<w:2>---
+<e:0>Sorry, I got carried away and started rambling about things that don’t matter.---
+<c:SIDE><w:5>---
+<e:1>But it kind of seems natural, doesn’t it?---
+We’re afraid of suffering, so we want to deny pain.---
+<c:0><e:0>That’s why I don’t think I can judge anyone for lying, especially not you.
+<opt:What are you implying?/follow,Do you think I lie?/follow>---
+<e:0><f:Neutral>I know you lie.---
+Maybe you want to deny it, but you lie.---
+<w:2>---
+<e:1><f:Shame>Sorry, that was rude of me.---
+<f:Neutral><c:SIDE><e:0>Let’s just drop the subject.---
+<w:4>---
+<e:0><c:0>Hey...---
+<f:Happy>Would you mind if we stop here for a second?---
+I need to get some fresh air.---
+<f:Neutral>And we still have a long way to go.---
+<opt:That’s fine/follow,I think I need it too/follow>---
+<f:Happy>Great, let’s stop right here then---
+<w:2>---
+<set:Parade=Denial2><load:CarStop>
+"

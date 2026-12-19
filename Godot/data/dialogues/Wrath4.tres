@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-text = "<channel:1><play:noise>---
-<c:insane>NO...<w:5>---
-<set:Parade=Bargaining><iload:CarStop>---"
+text = "<f:Insane><channel:0><play:impact><play:noise><c:STAND>---<charTime:0,25>NO.---<charTime:0,035><set:Parade=Bargaining><iload:CarStop>"
+text_en = "<f:Insane><channel:0><play:impact><play:noise><c:STAND>---<charTime:0,25>NO.---<charTime:0,035><set:Parade=Bargaining><iload:CarStop>"

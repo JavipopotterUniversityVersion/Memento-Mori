@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-text = "<c:depressed><setMatColor:pixel/_Filter/blue>---
+text = "<c:DEPRESSED><setMatColor:pixel/_Filter/blue><f:Neutral>---
 ...<w:4>---
 <opt:¿Estás bien?/follow>---
 ...<w:4>---
@@ -14,11 +14,32 @@ text = "<c:depressed><setMatColor:pixel/_Filter/blue>---
 <w:2>---
 No existe futuro para mí...---
 <opt:No es verdad/follow><charTime:0,035>---
-<c:side_eye>No sabes nada sobre mí.---
+<c:2><e:1>No sabes nada sobre mí.---
 No tienes ni idea.---
-<c:2><w:4>---
+<e:0><c:2><w:4>---
 Lo siento, no mereces cargar con esto.---
 Mereces ser libre.---
-<c:side_eye>Gracias por recordarme.---
+Así es como deberían ser las cosas---
+<c:0>Gracias por recordarme.---
 Adiós<set:Drive=Acceptance>---
 <opt:Espera/follow><iload:CarDrive>---"
+text_en = "<c:DEPRESSED><setMatColor:pixel/_Filter/blue><f:Neutral>---
+...<w:4>---
+<opt:Are you okay?/follow>---
+...<w:4>---
+<opt:Hello?/follow>---
+<w:2>---
+<charTime:0,1>Everything always falls apart...---
+<w:2>---
+There’s no future for me...---
+<opt:That’s not true/follow><charTime:0,035>---
+<c:2><e:1>You don’t know anything about me.---
+You have no idea.---
+<e:0><c:2><w:4>---
+I’m sorry, you don’t deserve to carry this.---
+You deserve to be free.---
+That's how things should be---
+<c:0>Thank you for remembering me.---
+Goodbye<set:Drive=Acceptance>---
+<opt:Wait/follow><iload:CarDrive>---
+"

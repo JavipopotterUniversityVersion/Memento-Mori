@@ -3,6 +3,14 @@
 extends Node
 
 signal bool_changed(bool_name: String, value: bool)
+signal language_changed(language: String)
+
+## LanguageData de Unity: idiomas además del español (el idioma por defecto).
+const LANGUAGES := ["English"]
+const SETTINGS_PATH := "user://settings.cfg"
+
+## Idioma actual (PlayerPrefs "Language" en Unity). Se guarda entre partidas.
+var language := "Spanish"
 
 const DIALOGUE_DIR := "res://data/dialogues/"
 
@@ -17,9 +25,24 @@ var bools: Dictionary = {}
 
 func _ready() -> void:
 	reset()
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		language = cfg.get_value("general", "language", "Spanish")
+
+func set_language(value: String) -> void:
+	language = value
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("general", "language", value)
+	cfg.save(SETTINGS_PATH)
+	language_changed.emit(value)
+
+## TextSeterByStringReference: texto de la interfaz según el idioma.
+func ui_text(spanish: String, translations: Dictionary) -> String:
+	return translations.get(language, spanish)
 
 func reset() -> void:
-	containers = {"Drive": "Denial", "Parade": "Denial2", "Void": "Wrath4"}
+	containers = {"Drive": "Denial", "Parade": "Bargaining", "Void": "Wrath4"}
 	if not bools.has("Completed"):
 		bools["Completed"] = false
 
@@ -33,7 +56,7 @@ func get_dialogue(dialogue_name: String) -> String:
 	if not ResourceLoader.exists(path):
 		push_error("Diálogo no encontrado: %s" % dialogue_name)
 		return ""
-	return (load(path) as DialogueText).text
+	return (load(path) as DialogueText).get_text(language)
 
 # --- StringContainer --------------------------------------------------------
 

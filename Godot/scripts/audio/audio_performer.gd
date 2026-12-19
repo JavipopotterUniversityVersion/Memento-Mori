@@ -11,6 +11,9 @@ const PLAYERS := {
 	"MenuTheme": {"clips": ["res://assets/audio/music/club_dizzy_intensity_1.ogg"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": true, "simultaneous": 3},
 	"MoriTheme": {"clips": ["res://assets/audio/music/thoughtful_sunday_intensity_1.ogg"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": true, "simultaneous": 3},
 	"noise": {"clips": ["res://assets/audio/sfx/noise.wav"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": false, "simultaneous": 3},
+	"impact": {"clips": ["res://assets/audio/sfx/impact_anvil.wav"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": false, "simultaneous": 3},
+	"paper": {"clips": ["res://assets/audio/sfx/paper.wav"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": false, "simultaneous": 3},
+	"windRiser": {"clips": ["res://assets/audio/sfx/riser_wind.wav"], "volume": 1.0, "pitch": Vector2(1, 1), "loop": false, "simultaneous": 3},
 }
 
 class SoundPlayer:
@@ -21,6 +24,7 @@ class SoundPlayer:
 	var loop: bool = false
 	var audio_type: int = 0
 	var play_index: int = 0
+	var pitch_center: float = 1.0
 	var source: AudioStreamPlayer
 	var one_shot: AudioStreamPlayer
 	var tween: Tween
@@ -72,7 +76,8 @@ func play(player_name: String) -> void:
 	var sp := _player(player_name)
 	if sp == null:
 		return
-	sp.one_shot.pitch_scale = randf_range(sp.pitch_range.x, sp.pitch_range.y)
+	# AudioPlayer.SetPitchCenter (rama Rig-tests): pitch = centro + aleatorio(rango) - 1
+	sp.one_shot.pitch_scale = maxf(sp.pitch_center + randf_range(sp.pitch_range.x, sp.pitch_range.y) - 1.0, 0.01)
 	sp.one_shot.stream = sp.next_clip()
 	sp.one_shot.play()
 
@@ -106,6 +111,12 @@ func set_pitch(player_name: String, pitch: float) -> void:
 	var sp := _player(player_name)
 	if sp:
 		sp.source.pitch_scale = maxf(absf(pitch), 0.01)
+
+## AudioPlayer.SetPitchCenter: desplaza el pitch de los one-shots (<pitch:Beep/1.2>).
+func set_pitch_center(player_name: String, center: float) -> void:
+	var sp := _player(player_name)
+	if sp:
+		sp.pitch_center = center
 
 func set_volume(player_name: String, volume: float) -> void:
 	var sp := _player(player_name)

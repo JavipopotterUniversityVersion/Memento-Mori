@@ -24,10 +24,16 @@ open_door = NodePath("CarPlayer/Rig/FREE_CAR_01/car body/door r")
 environment = ExtResource("2_e")
 
 [node name="PointLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 3.57, 0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.37, 3.57, -0.63)
 light_color = Color(1, 1, 1, 1)
 light_energy = 6.12
 omni_range = 104
+shadow_enabled = true
+
+[node name="DirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.905796, 0.324548, -0.272402, -0.000024, 0.642852, 0.76599, 0.423715, 0.693837, -0.582285, -6.47, -4.75, -6.82)
+light_color = Color(0.66, 0.76, 1, 1)
+light_energy = 0.15
 shadow_enabled = true
 
 [node name="Floor" type="Node3D" parent="."]
@@ -77,17 +83,19 @@ active = false
 
 [node name="HeadlightL" parent="CarPlayer/Rig"]
 light_color = Color(1, 0.96446, 0.277358, 1)
+light_energy = 0.088
 
 [node name="HeadlightR" parent="CarPlayer/Rig"]
 light_color = Color(1, 0.96446, 0.277358, 1)
+light_energy = 0.088
 
 [node name="Player" parent="CarPlayer/Rig"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.244, 1.55, -1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.244, 1.55, -1.277)
 x_rot_offset = 40.0
 x_rotation_limit = 60.0
 
 [node name="Mori" parent="CarPlayer/Rig"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.692, 1.163, -1.208)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.692, 1.163, -1.385)
 look_at_player = true
 
 [node name="Dialogue" parent="." instance=ExtResource("8_e")]
