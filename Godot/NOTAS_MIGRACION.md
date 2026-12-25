@@ -49,3 +49,12 @@ Los eventos de escena que en Unity se enlazaban en el inspector (`bye_mori`, `ta
 - **Coche**: el interior usa la malla de `Interior.fbx` (guardada como `assets/models/car_interior.res`) y hay dos asientos nuevos (`car_chair.res`, material de contorno). La superficie del coche pasa de negro a gris 0,366.
 - **Suposiciones a revisar**: Unity no guarda el nombre de las submallas del FBX, así que he supuesto que la nariz es la malla blanca, que `interior` es el salpicadero y `interior_001` los asientos. Los faros de CarStop bajan de 56,83 a 1 en Unity; aquí bajan en la misma proporción (energía 0,088), puede que quieras subirlos. Void no tiene luces: uso una luz ambiente gris azulada (`environments/void.tres`) para imitar la del skybox de Unity.
 - **No portado**: plantillas de Opera GX / WebGL, escenas Promotional y Test, Miranda, Card, los modelos hand/cube/personaje/Banana Man, MoriPreviewUtility (herramienta del editor) y la fuente VCR (no se usa). `scripts/world/mori_sprite.gd` ya no se usa y se ha borrado.
+
+## Mori «Tinta» (modelo nuevo de AnimationStudio)
+- Mori usa ahora el modelo `AnimationStudio/Modelos/Mori-v3-Tinta` (la versión Tinta más reciente), exportado a `assets/models/mori_tinta/mori_tinta.glb`. Las seis caras pintadas están en `assets/models/mori_tinta/caras/`.
+- Para volver a exportarlo después de editarlo en Blender: `herramientas/exportar_mori_tinta.py` (las instrucciones están dentro del archivo). No modifica el .blend.
+- Los materiales son sin luz, como en Blender (blanco y negro puros; el filtro de color de la cámara sigue tiñéndolos). Los contornos son los cascos invertidos de Blender.
+- **Poses** (`<c:...>`): el modelo solo trae la animación «Giro y guiño», así que las poses están hechas girando los huesos en `scripts/world/mori_controller.gd` (constantes `SIT` y `POSES`). En el coche está sentada con el torso girado hacia el conductor; FALL la tumba hacia atrás; STAND (Void) de pie. Cambia los ángulos ahí o sustitúyelas por animaciones de Blender cuando las tengas.
+- **Caras** (`<f:...>`): Neutral y Angry → Mirada; Happy, Confident e Insane → Sonrisa; Closed → Parpadeo; Shame → Izquierda. `<e:1>`/`<e:2>` miran a la izquierda/derecha. Al hablar alterna con la boca abierta (Sonrisa). Parpadea sola.
+- **Tamaño**: escala 0,6 (≈1 m), para que la cara quede donde estaba la del modelo anterior en Void y quepa sentada en el coche.
+- El modelo anterior (`assets/models/mori/`, `assets/sprites/face/`, `shaders/mori_face.gdshader`, `materials/mori/`) ya no se usa; puedes borrarlo.

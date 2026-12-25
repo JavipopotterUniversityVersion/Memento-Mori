@@ -108,7 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 1.29, 0.294)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.418, 0.757, 0.116)
 
 [node name="Mori3D" parent="Rig/Mori"]
-transform = Transform3D(-0.263356, 0, 0.651829, 0, 0.70302, 0, -0.651829, 0, -0.263356, -0.271, -0.478, 0.109)
+transform = Transform3D(0.224764, 0, -0.55631, 0, 0.6, 0, 0.55631, 0, 0.224764, -0.271, -0.478, 0.109)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
